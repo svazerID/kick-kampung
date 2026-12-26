@@ -16,42 +16,35 @@
 
   <!-- HUD -->
   <div id="hud" class="hidden">
-    <div id="board">
-      <div class="side home"><span class="tag">KAMPUNG</span><b id="s0">0</b></div>
-      <div id="clock"><span id="clockText">2:00</span><small>3 lawan 3</small></div>
-      <div class="side away"><b id="s1">0</b><span class="tag">TETANGGA</span></div>
+    <div id="score">
+      <div class="team home"><i class="kit"></i><i>KAMPUNG</i><b id="s0">0</b></div>
+      <div id="clock"><span id="clockText">2:00</span></div>
+      <div class="team away"><b id="s1">0</b><i>TETANGGA</i><i class="kit"></i></div>
     </div>
-    <div id="gaya"><span>GAYA</span><div class="track"><i id="gayaFill"></i></div><small id="gayaNote"></small></div>
+    <div id="gaya" style="--g:0%"><span>GAYA</span><small id="gayaNote"></small></div>
     <div id="power"><i id="powerFill"></i></div>
     <div id="hint">
       <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> gerak</span>
-      <span><kbd>Shift</kbd> lari</span>
+      <span><kbd>Shift</kbd> lari kencang</span>
       <span><kbd>Spasi</kbd> tembak / sliding</span>
       <span><kbd>J</kbd> oper</span>
       <span><kbd>K</kbd> lambung</span>
       <span><kbd>L</kbd> gocek</span>
       <span><kbd>P</kbd> istirahat</span>
     </div>
-    <div id="banner"></div>
   </div>
+  <div id="banner"><b></b></div>
+  <div id="fx"></div>
 
-  <!-- Touch -->
-  <div id="touch" class="hidden">
-    <div id="stickZone"><div id="stick"><i></i></div><span>GERAK</span></div>
-    <div id="touchBtns">
-      <button data-k="trick">GOCEK</button>
-      <button data-k="lob">LAMBUNG</button>
-      <button data-k="pass">OPER</button>
-      <button data-k="action" class="big">TEMBAK</button>
-    </div>
-  </div>
+  <!-- pad bantu untuk layar sentuh -->
+  <div id="touch" class="hidden"></div>
 
   <!-- Menu -->
   <div id="menu" class="screen">
     <div class="card">
       <p class="kicker">3 lawan 3 · 2 menit · gawang sandal</p>
       <h1>KICK<br><em>KAMPUNG</em></h1>
-      <p class="lead">Bola plastik, jalanan basah, dan tetangga yang nggak mau kalah. Pertama ke 5 gol atau skor tertinggi saat waktu habis.</p>
+      <p class="lead">Bola plastik, jalanan basah, dan tetangga yang nggak mau kalah. Pertama ke 5 gol, atau skor tertinggi saat waktu habis.</p>
       <div class="keys">
         <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>gerak</span></div>
         <div><kbd>Shift</kbd><span>lari kencang</span></div>
@@ -59,7 +52,6 @@
         <div><kbd>J</kbd><span>oper · ganti pemain</span></div>
         <div><kbd>K</kbd><span>umpan lambung</span></div>
         <div><kbd>L</kbd><span>gocek, isi GAYA</span></div>
-        <div><kbd>P</kbd><span>istirahat</span></div>
       </div>
       <button id="play" class="cta">MAIN</button>
       <p class="tiny">Enter buat mulai · M matikan suara</p>
@@ -68,9 +60,9 @@
 
   <!-- Pause -->
   <div id="pause" class="screen hidden">
-    <div class="card small">
+    <div class="card small tilt">
       <p class="kicker">istirahat dulu</p>
-      <h2>JEDA</h2>
+      <h2 id="pauseTitle" style="margin:.1rem 0 .8rem;font-size:2.6rem;font-weight:400">JEDA</h2>
       <div class="row">
         <button id="resume" class="cta">LANJUT</button>
         <button id="restart" class="ghost">ULANG</button>
@@ -84,9 +76,9 @@
     <div class="card small">
       <p class="kicker" id="overKicker">peluit panjang</p>
       <h2 id="overTitle">MENANG</h2>
-      <p id="overScore" class="score">0 — 0</p>
-      <p id="overLine" class="lead"></p>
-      <button id="again" class="cta">MAIN LAGI</button>
+      <p class="big-score" id="overScore">0 — 0</p>
+      <p id="overLine"></p>
+      <button id="again" class="cta orange">MAIN LAGI</button>
     </div>
   </div>
 </div>
